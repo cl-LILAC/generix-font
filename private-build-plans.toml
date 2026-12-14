@@ -1,0 +1,119 @@
+# cl-LILAC/generix-font — Generix CADR Typeface Family
+# Built with Iosevka's parametric font engine (v34.9.2), SIL Open Font License 1.1.
+#
+# Two matched slab-serif families inspired by Symbolics Genera & MIT CADR:
+#   1. Generix CADR Mono — 576 emu fixed-width programming & terminal face
+#   2. Generix CADR UI   — quasi-proportional (Etoile) desktop chrome & docs face
+#
+# Full 4-style set for each family: Regular, Bold, Italic, BoldItalic.
+
+[buildPlans.GenerixCADRMono]
+family = "Generix CADR Mono"
+spacing = "normal"
+serifs = "slab"
+noCvSs = false
+exportGlyphNames = true
+
+[buildPlans.GenerixCADRMono.variants.design]
+zero = "dotted"
+one = "base"
+a = "double-storey-serifed"
+g = "double-storey"
+paren = "large-contour"
+asterisk = "penta-mid"
+lower-lambda = "curly-tailed-turn"
+at = "fourfold"
+
+[buildPlans.GenerixCADRMono.ligations]
+inherits = "default-calt"
+enables = ["slasheq", "kern-dotty", "kern-bars", "markdown-checkboxes"]
+
+[buildPlans.GenerixCADRMono.weights.Regular]
+shape = 400
+menu = 400
+css = 400
+
+[buildPlans.GenerixCADRMono.weights.Bold]
+shape = 700
+menu = 700
+css = 700
+
+[buildPlans.GenerixCADRMono.widths.Normal]
+shape = 576
+menu = 5
+css = "normal"
+
+[buildPlans.GenerixCADRMono.slopes.Upright]
+angle = 0
+shape = "upright"
+menu = "upright"
+css = "normal"
+
+[buildPlans.GenerixCADRMono.slopes.Italic]
+angle = 9.4
+shape = "italic"
+menu = "italic"
+css = "italic"
+
+[buildPlans.GenerixCADRMono.subset.include]
+ranges = [
+  [0x0020, 0x007E], # Basic Latin
+  [0x00A0, 0x017F], # Latin-1 Supplement + Latin Extended-A
+  [0x0391, 0x03C9], # Greek (λ, Δ, Σ, Ω, ...)
+  [0x2010, 0x203A], # General Punctuation (—, …, ·, quotes)
+  [0x2190, 0x21FF], # Arrows (→, ←, ↪, ...)
+  [0x2200, 0x22FF], # Mathematical Operators (≠, ≤, ≥, ∞, ...)
+  [0x2300, 0x23FF], # Misc Technical (⌘, ⎋, ⏎, ...)
+  [0x2500, 0x25FF], # Box Drawing, Block Elements, Geometric Shapes (●, ▸, ▾, ▁..█)
+  [0x2600, 0x27BF], # Misc Symbols + Dingbats (☀, ✓, ✗, ★, ...)
+  [0x27F0, 0x27FF], # Supplemental Arrows-A (⟳, long arrows)
+  [0x2800, 0x28FF], # Braille Patterns (sparklines / graphs)
+  [0x2900, 0x297F], # Supplemental Arrows-B
+  [0x2A00, 0x2AFF], # Supplemental Mathematical Operators
+  [0xE0A0, 0xE0D4], # Powerline symbols
+  [0xFF01, 0xFF5E]  # Fullwidth ASCII punctuation/forms
+]
+
+[buildPlans.GenerixCADRUI]
+family = "Generix CADR UI"
+spacing = "quasi-proportional"
+serifs = "slab"
+noCvSs = false
+noLigation = true
+exportGlyphNames = false
+
+[buildPlans.GenerixCADRUI.variants]
+inherits = "buildPlans.IosevkaEtoile"
+
+[buildPlans.GenerixCADRUI.variants.design]
+zero = "dotted"
+paren = "large-contour"
+lower-lambda = "curly-tailed-turn"
+
+[buildPlans.GenerixCADRUI.weights]
+inherits = "buildPlans.GenerixCADRMono"
+
+[buildPlans.GenerixCADRUI.widths]
+inherits = "buildPlans.GenerixCADRMono"
+
+[buildPlans.GenerixCADRUI.slopes]
+inherits = "buildPlans.GenerixCADRMono"
+
+[buildPlans.GenerixCADRUI.subset.include]
+ranges = [
+  [0x0020, 0x007E],
+  [0x00A0, 0x017F],
+  [0x0391, 0x03C9],
+  [0x2010, 0x203A],
+  [0x2190, 0x21FF],
+  [0x2200, 0x22FF],
+  [0x2300, 0x23FF],
+  [0x2500, 0x25FF],
+  [0x2600, 0x27BF],
+  [0x27F0, 0x27FF],
+  [0x2800, 0x28FF],
+  [0x2900, 0x297F],
+  [0x2A00, 0x2AFF],
+  [0xE0A0, 0xE0D4],
+  [0xFF01, 0xFF5E]
+]
